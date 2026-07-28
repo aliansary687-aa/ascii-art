@@ -14,12 +14,11 @@ func loadBanner(filename string) ([]string, error) {
 	defer file.Close()
 
 	lines := make([]string, 0, 855)
-
 	scanner := bufio.NewScanner(file)
 
 	for scanner.Scan() {
-
-		lines = append(lines, scanner.Text())
+		line := strings.TrimRight(scanner.Text(), "\r")
+		lines = append(lines, line)
 	}
 
 	if err := scanner.Err(); err != nil {
@@ -57,6 +56,13 @@ func renderLine(banner []string, text string) string {
 }
 
 func render(banner []string, input string) string {
+	// 1. إزالة \r الخاص بالمتصفح ونظام الويندوز
+	input = strings.ReplaceAll(input, "\r\n", "\n")
+	input = strings.ReplaceAll(input, "\r", "")
+
+	// 2. تحويل السطر الجديد الحقيقي (\n) القادم من الـ textarea إلى "\\n" ليتقسم صح بـ strings.Split
+	input = strings.ReplaceAll(input, "\n", "\\n")
+
 	parts := strings.Split(input, "\\n")
 	var result strings.Builder
 
@@ -83,12 +89,18 @@ func render(banner []string, input string) string {
 }
 
 func validateInput(input string, lines []string) (bool, rune) {
+	// 1. تنظيف \r قبل فحص الحروف
+	input = strings.ReplaceAll(input, "\r\n", "\n")
+	input = strings.ReplaceAll(input, "\r", "")
+
 	maxChar := (len(lines) / 9) + 32
 
 	for _, ch := range input {
-		/*if ch == '\\' {
+		// 2. السماح بالسطر الجديد الحقيقي \n (ASCII 10)
+		if ch == '\n' {
 			continue
-		}*/
+		}
+
 		if ch < 32 || ch > rune(maxChar) {
 			return false, ch
 		}
