@@ -40,7 +40,10 @@ func getCharLines(lines []string, c rune) []string {
 }
 
 func render(banner []string, input string) string {
-	parts := strings.Split(input, "\\n")
+	input = strings.ReplaceAll(input, `\n`, "\n")
+
+	parts := strings.Split(input, "\n")
+
 	var result strings.Builder
 
 	result.Grow(len(input) * 8 * 10)
