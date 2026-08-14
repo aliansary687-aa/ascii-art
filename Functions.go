@@ -17,9 +17,8 @@ func loadBanner(filename string) ([]string, error) {
 
 	scanner := bufio.NewScanner(file)
 
-	for scanner.Scan() {
-
-		lines = append(lines, scanner.Text())
+for scanner.Scan() {
+		lines = append(lines, strings.TrimSuffix(scanner.Text(), "\r"))
 	}
 
 	if err := scanner.Err(); err != nil {
@@ -70,9 +69,12 @@ func validateInput(input string, lines []string) (bool, rune) {
 	maxChar := (len(lines) / 9) + 32
 
 	for _, ch := range input {
-		/*if ch == '\\' {
+		// Allow real newlines (\n)
+		if ch == '\n' {
 			continue
-		}*/
+		}
+
+		// Reject characters outside printable ASCII range [32, maxChar]
 		if ch < 32 || ch > rune(maxChar) {
 			return false, ch
 		}
