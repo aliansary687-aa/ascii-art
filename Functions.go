@@ -13,11 +13,12 @@ func loadBanner(filename string) ([]string, error) {
 	}
 	defer file.Close()
 
-	lines := make([]string, 0, 855)
+	lines := make([]string, 0, 856)
 
-	scanner := bufio.NewScanner(file)
+	scanner := bufio.NewScanner(file) // limtes = ?????
+	//64 KiB = 64 × 1024 = 65,536 bytes
 
-for scanner.Scan() {
+	for scanner.Scan() {
 		lines = append(lines, strings.TrimSuffix(scanner.Text(), "\r"))
 	}
 
@@ -30,8 +31,9 @@ for scanner.Scan() {
 
 func getCharLines(lines []string, c rune) []string {
 	// Calculate the start line index using the formula
-	startLine := int((c-32))*9 + 1
 
+	startLine := int((c-32))*9 + 1
+	// add start line > 1
 	// Collect the next 8 lines starting from startLine
 	endline := startLine + 7
 
@@ -46,13 +48,11 @@ func render(banner []string, input string) string {
 
 	var result strings.Builder
 
-	result.Grow(len(input) * 8 * 10)
+	result.Grow(len(input) * 8 * 10) //deep more
 
-	for i, part := range parts {
+	for _, part := range parts {
 		if part == "" {
-			if i < len(parts)-1 {
-				result.WriteString("\n")
-			}
+			result.WriteString("\n")
 			continue
 		}
 
@@ -68,17 +68,18 @@ func render(banner []string, input string) string {
 	return result.String()
 }
 
-func validateInput(input string, lines []string) (bool, rune) {
-	maxChar := (len(lines) / 9) + 32
+// not pass lines just pass len(lines) only
+func validateInput(input string, n int) (bool, rune) {
+	maxChar := (n / 9) + 32 // to neglect 127
 
 	for _, ch := range input {
 		// Allow real newlines (\n)
-		if ch == '\n' {
+		if ch == '\n' { // ascii is 10
 			continue
 		}
 
 		// Reject characters outside printable ASCII range [32, maxChar]
-		if ch < 32 || ch > rune(maxChar) {
+		if ch < 32 || ch > rune(maxChar) || ch == 127 {
 			return false, ch
 		}
 	}
