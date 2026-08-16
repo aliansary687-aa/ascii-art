@@ -51,9 +51,11 @@ func render(banner []string, input string) string {
 
 	result.Grow(len(input) * 8 * 10) //deep more
 
-	for _, part := range parts {
+	for i, part := range parts {
 		if part == "" {
-			result.WriteString("\n")
+			if i < len(parts)-1 {
+				result.WriteString("\n")
+			}
 			continue
 		}
 
