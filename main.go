@@ -37,7 +37,11 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	valid, badChar := validateInput(input, lines)
+	if len(lines) != 855 {
+		log.Fatalf("the banner not has 856 lines")
+
+	}
+	valid, badChar := validateInput(input, len(lines))
 	if !valid {
 		log.Fatalf("unsupported character: %q", badChar)
 	}
