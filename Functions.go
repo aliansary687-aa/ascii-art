@@ -7,13 +7,14 @@ import (
 )
 
 func loadBanner(filename string) ([]string, error) {
+	// vlidate the input is 856
 	file, err := os.Open(filename)
 	if err != nil {
 		return nil, err
 	}
 	defer file.Close()
 
-	lines := make([]string, 0, 856)
+	lines := make([]string, 0, 855)
 
 	scanner := bufio.NewScanner(file) // limtes = ?????
 	//64 KiB = 64 × 1024 = 65,536 bytes
@@ -61,7 +62,9 @@ func render(banner []string, input string) string {
 				charLines := getCharLines(banner, ch)
 				result.WriteString(charLines[row])
 			}
-			result.WriteString("\n")
+			if row < 7 {
+				result.WriteString("\n")
+			}
 		}
 	}
 
