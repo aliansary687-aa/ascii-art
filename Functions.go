@@ -73,7 +73,7 @@ func render(banner []string, input string) string {
 
 // not pass lines just pass len(lines) only
 func validateInput(input string, n int) (bool, rune) {
-	maxChar := (n / 9) + 32 // to neglect 127
+	//maxChar := (n / 9) + 32 // to neglect 127
 
 	for _, ch := range input {
 		// Allow real newlines (\n)
@@ -82,7 +82,7 @@ func validateInput(input string, n int) (bool, rune) {
 		}
 
 		// Reject characters outside printable ASCII range [32, maxChar]
-		if ch < 32 || ch > rune(maxChar) || ch == 127 {
+		if ch < 32 || ch >= 127 {
 			return false, ch
 		}
 	}
