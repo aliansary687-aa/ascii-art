@@ -93,7 +93,7 @@ func TestValidateInput(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			valid, badChar := validateInput(tt.input, lines)
+			valid, badChar := validateInput(tt.input, len(lines))
 
 			if valid != tt.isValid {
 				t.Errorf("expected validity %v for %q, got %v", tt.isValid, tt.input, valid)
@@ -119,19 +119,3 @@ func TestGetCharLines(t *testing.T) {
 		t.Errorf("expected 8 lines for character 'A', got %d", len(charLines))
 	}
 }
-
-// ==================== 5. TestRenderLine ====================
-/*
-func TestRenderLine(t *testing.T) {
-	lines, err := loadBanner("standard.txt")
-	if err != nil {
-		t.Fatalf("failed to load standard.txt: %v", err)
-	}
-
-	res := renderLine(lines, "A")
-	rows := strings.Split(strings.TrimSuffix(res, "\n"), "\n")
-	if len(rows) != 8 {
-		t.Errorf("expected 8 rows for single line render of 'A', got %d", len(rows))
-	}
-}
-*/
