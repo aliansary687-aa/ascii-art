@@ -71,7 +71,7 @@ func TestRenderIntegration(t *testing.T) {
 // ==================== 3. TestValidateInput ====================
 
 func TestValidateInput(t *testing.T) {
-	lines, err := loadBanner("standard.txt")
+	_, err := loadBanner("standard.txt")
 	if err != nil {
 		t.Fatalf("failed to load standard.txt: %v", err)
 	}
@@ -93,7 +93,7 @@ func TestValidateInput(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			valid, badChar := validateInput(tt.input, len(lines))
+			valid, badChar := validateInput(tt.input)
 
 			if valid != tt.isValid {
 				t.Errorf("expected validity %v for %q, got %v", tt.isValid, tt.input, valid)
