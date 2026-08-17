@@ -74,7 +74,7 @@ func render(banner []string, input string) string {
 }
 
 // not pass lines just pass len(lines) only
-func validateInput(input string, n int) (bool, rune) {
+func validateInput(input string) (bool, rune) {
 	//maxChar := (n / 9) + 32 // to neglect 127
 
 	for _, ch := range input {
