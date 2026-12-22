@@ -2,7 +2,12 @@
 
 Renders text as ASCII art with Go, using one of three banner fonts. Standard library only.
 
-This was the 01Coding ascii-art project, a two-person collaboration: the original repository on the 01Coding Gitea is under Fady Wadee's account, and its commit history is his.
+Built by Ali Ansary and Fady Wadee together as the 01Coding ascii-art project. The original repository and its commit history sit under Fady Wadee's account on the 01Coding Gitea server.
+
+![Demo: rendering Hello and Go with two banners](docs/demo.gif)
+
+A 17-second recording of the same runs is in [docs/demo.mp4](docs/demo.mp4).
+
 
 ## What it does
 
