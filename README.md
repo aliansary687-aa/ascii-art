@@ -2,6 +2,8 @@
 
 Renders text as ASCII art with Go, using one of three banner fonts. Standard library only.
 
+01Coding project.
+
 Built together by Ali Ansary and Fady Wadee.
 
 ![Demo: rendering Hello and Go with three banners](docs/demo.gif)
