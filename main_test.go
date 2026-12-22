@@ -4,8 +4,6 @@ import (
 	"testing"
 )
 
-// ==================== 1. TestLoadBanner ====================
-
 func TestLoadBanner(t *testing.T) {
 	tests := []struct {
 		name     string
@@ -28,8 +26,6 @@ func TestLoadBanner(t *testing.T) {
 		})
 	}
 }
-
-// ==================== 2. TestRenderIntegration ====================
 
 func TestRenderIntegration(t *testing.T) {
 	lines, err := loadBanner("standard.txt")
@@ -68,8 +64,6 @@ func TestRenderIntegration(t *testing.T) {
 	}
 }
 
-// ==================== 3. TestValidateInput ====================
-
 func TestValidateInput(t *testing.T) {
 	_, err := loadBanner("standard.txt")
 	if err != nil {
@@ -105,8 +99,6 @@ func TestValidateInput(t *testing.T) {
 		})
 	}
 }
-
-// ==================== 4. TestGetCharLines ====================
 
 func TestGetCharLines(t *testing.T) {
 	lines, err := loadBanner("standard.txt")

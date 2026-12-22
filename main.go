@@ -7,7 +7,6 @@ import (
 )
 
 func main() {
-	//  use flag  or
 	if len(os.Args) < 2 || len(os.Args) > 3 {
 		log.Fatal("Usage: go run . \"text\" [standard|shadow|thinkertoy]")
 	}

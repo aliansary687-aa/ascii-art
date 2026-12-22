@@ -7,7 +7,6 @@ import (
 )
 
 func loadBanner(filename string) ([]string, error) {
-	// vlidate the input is 856
 	file, err := os.Open(filename)
 	if err != nil {
 		return nil, err
@@ -16,8 +15,7 @@ func loadBanner(filename string) ([]string, error) {
 
 	lines := make([]string, 0, 855)
 
-	scanner := bufio.NewScanner(file) // limtes = ?????
-	//64 KiB = 64 × 1024 = 65,536 bytes
+	scanner := bufio.NewScanner(file)
 
 	for scanner.Scan() {
 		lines = append(lines, strings.TrimSuffix(scanner.Text(), "\r"))
@@ -31,14 +29,12 @@ func loadBanner(filename string) ([]string, error) {
 }
 
 func getCharLines(lines []string, c rune) []string {
-	// Calculate the start line index using the formula
-
+	// Each printable character takes nine lines in the banner file: a blank
+	// separator line, then its eight rows of glyph. Printable ASCII starts at
+	// 32, so the glyph for c begins one line after (c-32)*9.
 	startLine := int((c-32))*9 + 1
-	// add start line > 1
-	// Collect the next 8 lines starting from startLine
 	endline := startLine + 7
 
-	// Return them as a slice
 	return lines[startLine : endline+1]
 }
 
@@ -49,7 +45,7 @@ func render(banner []string, input string) string {
 
 	var result strings.Builder
 
-	result.Grow(len(input) * 8 * 10) //deep more
+	result.Grow(len(input) * 8 * 10)
 
 	for i, part := range parts {
 		if part == "" {
@@ -73,17 +69,14 @@ func render(banner []string, input string) string {
 	return result.String()
 }
 
-// not pass lines just pass len(lines) only
 func validateInput(input string) (bool, rune) {
-	//maxChar := (n / 9) + 32 // to neglect 127
-
 	for _, ch := range input {
-		// Allow real newlines (\n)
-		if ch == '\n' { // ascii is 10
+		// Real newlines are allowed; the banner files only cover printable
+		// ASCII, 32 to 126.
+		if ch == '\n' {
 			continue
 		}
 
-		// Reject characters outside printable ASCII range [32, maxChar]
 		if ch < 32 || ch >= 127 {
 			return false, ch
 		}
