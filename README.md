@@ -2,7 +2,7 @@
 
 Renders text as ASCII art with Go, using one of three banner fonts. Standard library only.
 
-01Coding project.
+A 01Coding project, built pair-to-pair with fellow students.
 
 Built together by Ali Ansary and Fady Wadee.
 
